@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://bfplwsmwc1ngm"]
+
+[ext_resource type="Script" uid="uid://dtpomjc0u41g" path="res://card-framework/card.gd" id="1_f1dxr"]
+[ext_resource type="Texture2D" uid="uid://i6ahwatsca1t" path="res://icon.svg" id="2_2okln"]
+
+[node name="Card" type="Control" unique_id=130706731]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_f1dxr")
+
+[node name="FrontFace" type="Control" parent="." unique_id=734467312]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 150.0
+offset_bottom = 210.0
+mouse_filter = 1
+
+[node name="TextureRect" type="TextureRect" parent="FrontFace" unique_id=581029087]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_2okln")
+
+[node name="BorderPanel" type="Panel" parent="FrontFace" unique_id=237398138]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="InfoMargin" type="MarginContainer" parent="FrontFace" unique_id=1856380265]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="InfoVBox" type="VBoxContainer" parent="FrontFace/InfoMargin" unique_id=698322888]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="TitleLabel" type="Label" parent="FrontFace/InfoMargin/InfoVBox" unique_id=87746283]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 13
+text = "Title"
+horizontal_alignment = 1
+autowrap_mode = 3
+clip_text = true
+max_lines_visible = 2
+text_overrun_behavior = 3
+
+[node name="PowerLabel" type="Label" parent="FrontFace/InfoMargin/InfoVBox" unique_id=1912339855]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "Power: 0"
+horizontal_alignment = 1
+
+[node name="HealthLabel" type="Label" parent="FrontFace/InfoMargin/InfoVBox" unique_id=1009116279]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "Health: 0"
+horizontal_alignment = 1
+
+[node name="ContentLayer" type="Control" parent="FrontFace/InfoMargin/InfoVBox" unique_id=1442179870]
+clip_contents = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ContentBackground" type="ColorRect" parent="FrontFace/InfoMargin/InfoVBox/ContentLayer" unique_id=1078247714]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ContentLabel" type="Label" parent="FrontFace/InfoMargin/InfoVBox/ContentLayer" unique_id=1598250810]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.3, 1, 0.3, 1)
+theme_override_font_sizes/font_size = 9
+text = "Content"
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="ImagePreview" type="TextureRect" parent="FrontFace/InfoMargin/InfoVBox/ContentLayer" unique_id=419968813]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ImageErrorLabel" type="Label" parent="FrontFace/InfoMargin/InfoVBox/ContentLayer" unique_id=736016271]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.55, 0.55, 1)
+theme_override_font_sizes/font_size = 10
+text = "Image load error"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BackFace" type="Control" parent="." unique_id=1628390211]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 150.0
+offset_bottom = 210.0
+mouse_filter = 1
+
+[node name="TextureRect" type="TextureRect" parent="BackFace" unique_id=700758606]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ImageRequest" type="HTTPRequest" parent="." unique_id=2035688072]

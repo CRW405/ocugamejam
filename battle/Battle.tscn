@@ -1,0 +1,243 @@
+[gd_scene format=3 uid="uid://duouifxgtlqft"]
+
+[ext_resource type="Script" uid="uid://da8aixavhjwh5" path="res://battle/Battle.gd" id="1_5j4ab"]
+[ext_resource type="PackedScene" path="res://test/framework_web_card_factory.tscn" id="2_2gr2v"]
+[ext_resource type="Script" uid="uid://clqgq1n7v0ar" path="res://card-framework/card_manager.gd" id="3_h65nu"]
+[ext_resource type="Script" uid="uid://dl5i5x4yf7xf6" path="res://battle/battle_card_row.gd" id="4_vr0hj"]
+[ext_resource type="Texture2D" uid="uid://i6ahwatsca1t" path="res://icon.svg" id="5_l4ucw"]
+[ext_resource type="PackedScene" uid="uid://bfplwsmwc1ngm" path="res://battle/base_battle_card.tscn" id="6_r0a8b"]
+
+[node name="Battle" type="Control" unique_id=545707384]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5j4ab")
+base_card_scene = ExtResource("6_r0a8b")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1364088975]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_l4ucw")
+expand_mode = 3
+stretch_mode = 6
+
+[node name="BackgroundTint" type="ColorRect" parent="." unique_id=94454674]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="CardManager" type="Control" parent="." unique_id=1255010124]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_h65nu")
+card_size = Vector2(120, 170)
+card_factory_scene = ExtResource("2_2gr2v")
+
+[node name="EnemyHand" type="Control" parent="CardManager" unique_id=1908947195]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 561.0
+offset_bottom = 801.0
+grow_horizontal = 2
+mouse_filter = 2
+script = ExtResource("4_vr0hj")
+max_row_size = 20
+row_padding = Vector2(0, 0)
+card_spacing = 10.0
+allow_card_movement = false
+max_card_scale = 1.2
+min_card_scale = 0.25
+enable_drop_zone = false
+
+[node name="PlayerHand" type="Control" parent="CardManager" unique_id=1519069606]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 781.0
+offset_bottom = 1021.0
+grow_horizontal = 2
+script = ExtResource("4_vr0hj")
+max_row_size = 20
+row_padding = Vector2(0, 0)
+card_spacing = 10.0
+max_card_scale = 1.2
+min_card_scale = 0.25
+
+[node name="UI" type="Control" parent="." unique_id=105515715]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="UI" unique_id=1102569642]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+offset_left = 40.0
+offset_top = 24.0
+offset_right = 398.0
+offset_bottom = 54.0
+theme_override_font_sizes/font_size = 26
+text = "WEB BOX BATTLE"
+
+[node name="EnemyStatus" type="Label" parent="UI" unique_id=661469827]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 740.0
+offset_top = 1.0
+offset_right = 1180.0
+offset_bottom = 29.0
+theme_override_font_sizes/font_size = 20
+text = "Enemy Cards: 0 | Total HP: 0"
+horizontal_alignment = 1
+
+[node name="RunTimer" type="Label" parent="UI" unique_id=439813260]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 360.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 24
+text = "00:00.00"
+
+[node name="RunProgressBackdrop" type="ColorRect" parent="UI" unique_id=1134609186]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.18
+anchor_right = 0.82
+offset_left = -345.6
+offset_right = 345.59998
+offset_bottom = 122.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.38)
+
+[node name="RunProgressBackdrop" type="ColorRect" parent="UI/RunProgressBackdrop" unique_id=305575008]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.18
+anchor_right = 0.82
+offset_left = -345.6
+offset_top = 1016.0
+offset_right = 345.59998
+offset_bottom = 1082.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.38)
+
+[node name="RunProgress" type="Label" parent="UI" unique_id=1594010520]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 30.0
+offset_bottom = 129.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 60
+text = "Run Lv 1 | XP 0/1700 | Points 0"
+horizontal_alignment = 1
+
+[node name="SacrificeZone" type="ColorRect" parent="UI" unique_id=659290017]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 4.0
+offset_top = 800.0
+offset_right = 200.0
+offset_bottom = 1084.0
+color = Color(0.86, 0.14, 0.14, 0.82)
+
+[node name="Label" type="Label" parent="UI/SacrificeZone" unique_id=146913201]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 19
+text = "SACRIFICE
+DRAG CARD HERE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SacrificeFlash" type="ColorRect" parent="UI" unique_id=1145099601]
+visible = false
+z_index = 100
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.92, 0.08, 0.08, 0)
+
+[node name="CombatLog" type="PanelContainer" parent="UI" unique_id=1418936108]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+offset_left = 1320.0
+offset_top = 120.0
+offset_right = 1880.0
+offset_bottom = 980.0
+
+[node name="LogMargin" type="MarginContainer" parent="UI/CombatLog" unique_id=1431164964]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="LogText" type="RichTextLabel" parent="UI/CombatLog/LogMargin" unique_id=1956122659]
+layout_mode = 2
+focus_mode = 2
+bbcode_enabled = true
+selection_enabled = true
+
+[node name="PlayerStatus" type="Label" parent="UI" unique_id=740500461]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 2.0
+offset_top = 1048.0
+offset_right = 1920.0
+offset_bottom = 1076.0
+theme_override_font_sizes/font_size = 20
+text = "Player Cards: 0 | Total HP: 0"
+horizontal_alignment = 1
+
+[node name="Instructions" type="Label" parent="UI" unique_id=819964063]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+offset_left = 2.0
+offset_top = 488.0
+offset_right = 200.0
+offset_bottom = 797.0
+text = "Drag a player card (bottom) onto an enemy card (top) to attack. Reorder cards in-hand. Drag a player card onto the red sacrifice square to consume it for boons. There are a lot of hidden interactions so experimentation is the key to success."
+autowrap_mode = 3
+
+[node name="Label" type="Label" parent="UI" unique_id=161800284]
+layout_mode = 0
+offset_top = 96.0
+offset_right = 190.0
+offset_bottom = 117.0
+text = "Press ESC for controls"

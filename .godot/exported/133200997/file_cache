@@ -1,0 +1,16 @@
+res://test/enemyCardPanel.tscn::b098f31f54d6cc2347fb63ecf65eab6a::1775977315::res://.godot/exported/133200997/export-dff722e4ef7703a9f297a01d90b28063-enemyCardPanel.scn
+res://test/scrapePanel.tscn::4167688c3e4d1056109660cd779bf1fe::1775977315::res://.godot/exported/133200997/export-9e570520a29cb8a9644c80b4ef5e838f-scrapePanel.scn
+res://main.tscn::5b71949af42c8317509d809d79dd9188::1776008704::res://.godot/exported/133200997/export-3070c538c03ee49b7677ff960a3f5195-main.scn
+res://battle/base_battle_card.tscn::53e1daedc28905a7fa45385a1a8b64c4::1775992199::res://.godot/exported/133200997/export-6b91e188889c2a0a53bc62b76d006192-base_battle_card.scn
+res://battle/Battle.tscn::b403b291f1e12863b18ce2b76f15213f::1776010863::res://.godot/exported/133200997/export-0239764c63dcc5fff9eebf4fcca5a797-Battle.scn
+res://card-framework/card.tscn::8872457f72f48a7b131948e5a4d5c372::1775992201::res://.godot/exported/133200997/export-0719b9a2dbd0feca265242aeff563549-card.scn
+res://card-framework/card_factory.tscn::2dd8d7d430b131809c90a9aa43e9431d::1775977315::res://.godot/exported/133200997/export-19c180f40b19433c6aa259ed709c8bce-card_factory.scn
+res://card-framework/card_manager.tscn::7812b899257e13cc0c536a06031a83e2::1775977315::res://.godot/exported/133200997/export-d308333b058affab49922af7087cfaa9-card_manager.scn
+res://card-framework/drop_zone.tscn::e8b3dd123041dfd5aca8fd740c69a720::1775977315::res://.godot/exported/133200997/export-fd501f5ffaff9b2143b2a0e344557369-drop_zone.scn
+res://card-framework/hand.tscn::1307a3469855539bd933e21e7291bd02::1775977315::res://.godot/exported/133200997/export-002bc96f14ada216f0059c8b07fd8a86-hand.scn
+res://card-framework/pile.tscn::93d392d48c46eb17ccca9b174c6afda9::1775977315::res://.godot/exported/133200997/export-e59391c86becc6ec8be3b2e6694ca8a4-pile.scn
+res://test/battleDebugMenu.tscn::08529e35ee7e88f54347dfdd00787fe0::1775977315::res://.godot/exported/133200997/export-97634c6a119020094e4b71a0be4e03fd-battleDebugMenu.scn
+res://test/frameworkDemo.tscn::cc86c6d91a3a01765b45ccdf199c145e::1775977315::res://.godot/exported/133200997/export-db0b432bd1c1f16b8de96889723b5c85-frameworkDemo.scn
+res://test/framework_web_card_factory.tscn::e6a08d5090b057ad4248b13ba5a98db9::1775977315::res://.godot/exported/133200997/export-4455b6d34b11e9d3f542a1b335a45206-framework_web_card_factory.scn
+res://transitions/LoadingScreen.tscn::db57b9d94af971732bc9080a90fa1cd1::1775986451::res://.godot/exported/133200997/export-b01a64584e27da063d129094d82d99b8-LoadingScreen.scn
+res://transitions/MainMenu.tscn::4a481cffcc5dbd2b792663cb23870a12::1776002117::res://.godot/exported/133200997/export-f1768b68050ddd99e2afdda2717abe7f-MainMenu.scn

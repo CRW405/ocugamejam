@@ -1,0 +1,233 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://test/frameworkDemo.gd" id="1_jux0u"]
+[ext_resource type="PackedScene" path="res://test/framework_web_card_factory.tscn" id="2_pxsy4"]
+[ext_resource type="Script" path="res://card-framework/card_manager.gd" id="3_x08yy"]
+[ext_resource type="Script" path="res://card-framework/pile.gd" id="4_q6t0k"]
+[ext_resource type="Script" path="res://card-framework/hand.gd" id="5_eyt0k"]
+
+[node name="FrameworkDemo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jux0u")
+
+[node name="MainHBox" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+
+[node name="LeftPane" type="VBoxContainer" parent="MainHBox"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="Label" parent="MainHBox/LeftPane"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "CARD FRAMEWORK DEMO"
+
+[node name="Subtitle" type="Label" parent="MainHBox/LeftPane"]
+layout_mode = 2
+text = "Scrape a website -> generate Enemy/Card stats -> map into framework cards."
+autowrap_mode = 3
+
+[node name="UrlBar" type="HBoxContainer" parent="MainHBox/LeftPane"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="UrlInput" type="LineEdit" parent="MainHBox/LeftPane/UrlBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "https://example.com"
+placeholder_text = "https://example.com"
+
+[node name="ScrapeButton" type="Button" parent="MainHBox/LeftPane/UrlBar"]
+layout_mode = 2
+text = " SCRAPE URL "
+
+[node name="SampleButton" type="Button" parent="MainHBox/LeftPane/UrlBar"]
+layout_mode = 2
+text = " LOAD SAMPLE "
+
+[node name="ControlsBar" type="HBoxContainer" parent="MainHBox/LeftPane"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DiffLabel" type="Label" parent="MainHBox/LeftPane/ControlsBar"]
+layout_mode = 2
+text = "Diff"
+
+[node name="DiffInput" type="SpinBox" parent="MainHBox/LeftPane/ControlsBar"]
+layout_mode = 2
+min_value = 1.0
+max_value = 10.0
+value = 1.0
+rounded = true
+
+[node name="BuildButton" type="Button" parent="MainHBox/LeftPane/ControlsBar"]
+layout_mode = 2
+text = " BUILD ENCOUNTER "
+
+[node name="DealButton" type="Button" parent="MainHBox/LeftPane/ControlsBar"]
+layout_mode = 2
+text = " DEAL 1 "
+
+[node name="ResetButton" type="Button" parent="MainHBox/LeftPane/ControlsBar"]
+layout_mode = 2
+text = " RESET BOARD "
+
+[node name="StatusLabel" type="Label" parent="MainHBox/LeftPane"]
+layout_mode = 2
+text = "Status: Ready."
+autowrap_mode = 3
+
+[node name="SummaryPanel" type="VBoxContainer" parent="MainHBox/LeftPane"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="EnemySummary" type="RichTextLabel" parent="MainHBox/LeftPane/SummaryPanel"]
+custom_minimum_size = Vector2(0, 260)
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+selection_enabled = true
+text = "Load sample or scrape a URL, then click [b]Build Encounter[/b]."
+
+[node name="CardDetails" type="RichTextLabel" parent="MainHBox/LeftPane/SummaryPanel"]
+custom_minimum_size = Vector2(0, 260)
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+selection_enabled = true
+text = "Click a card to inspect mapped metadata (type, power, health, source, content)."
+
+[node name="BoardPane" type="Control" parent="MainHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Background" type="ColorRect" parent="MainHBox/BoardPane"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0784314, 0.0901961, 0.121569, 1)
+
+[node name="CardManager" type="Control" parent="MainHBox/BoardPane"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_x08yy")
+card_size = Vector2(120, 170)
+card_factory_scene = ExtResource("2_pxsy4")
+
+[node name="DrawPile" type="Control" parent="MainHBox/BoardPane/CardManager"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 90.0
+offset_top = 130.0
+offset_right = 130.0
+offset_bottom = 170.0
+script = ExtResource("4_q6t0k")
+max_stack_display = 10
+card_face_up = false
+layout = 1
+allow_card_movement = true
+restrict_to_top_card = true
+
+[node name="TablePile" type="Control" parent="MainHBox/BoardPane/CardManager"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 530.0
+offset_top = 280.0
+offset_right = 570.0
+offset_bottom = 320.0
+script = ExtResource("4_q6t0k")
+stack_display_gap = 12
+max_stack_display = 8
+card_face_up = true
+layout = 1
+allow_card_movement = true
+restrict_to_top_card = false
+
+[node name="DiscardPile" type="Control" parent="MainHBox/BoardPane/CardManager"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 900.0
+offset_top = 130.0
+offset_right = 940.0
+offset_bottom = 170.0
+script = ExtResource("4_q6t0k")
+max_stack_display = 10
+card_face_up = true
+layout = 1
+allow_card_movement = true
+restrict_to_top_card = true
+
+[node name="PlayerHand" type="Control" parent="MainHBox/BoardPane/CardManager"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 500.0
+offset_top = 690.0
+offset_right = 540.0
+offset_bottom = 730.0
+script = ExtResource("5_eyt0k")
+max_hand_size = 12
+max_hand_spread = 780
+card_face_up = true
+card_hover_distance = 38
+align_drop_zone_size_with_current_hand_size = true
+
+[node name="DrawLabel" type="Label" parent="MainHBox/BoardPane"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 86.0
+offset_top = 88.0
+offset_right = 215.0
+offset_bottom = 111.0
+text = "DRAW PILE"
+
+[node name="TableLabel" type="Label" parent="MainHBox/BoardPane"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 492.0
+offset_top = 238.0
+offset_right = 643.0
+offset_bottom = 261.0
+text = "PLAY AREA"
+
+[node name="DiscardLabel" type="Label" parent="MainHBox/BoardPane"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 884.0
+offset_top = 88.0
+offset_right = 1040.0
+offset_bottom = 111.0
+text = "DISCARD PILE"
+
+[node name="HandLabel" type="Label" parent="MainHBox/BoardPane"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 470.0
+offset_top = 640.0
+offset_right = 625.0
+offset_bottom = 663.0
+text = "PLAYER HAND"

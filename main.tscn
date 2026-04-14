@@ -1,0 +1,224 @@
+[gd_scene format=3 uid="uid://ckryow78w2om"]
+
+[ext_resource type="PackedScene" path="res://test/scrapePanel.tscn" id="1_hau6v"]
+[ext_resource type="PackedScene" uid="uid://dn41nkardrqea" path="res://test/enemyCardPanel.tscn" id="2_vyx1h"]
+[ext_resource type="PackedScene" path="res://test/frameworkDemo.tscn" id="3_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://c33o5s2kjbo2l" path="res://assets/Boss (In-Game).png" id="3_272bh"]
+[ext_resource type="PackedScene" uid="uid://duouifxgtlqft" path="res://battle/Battle.tscn" id="4_lquwl"]
+[ext_resource type="PackedScene" path="res://test/battleDebugMenu.tscn" id="5_7mr46"]
+[ext_resource type="Script" uid="uid://dl8i5y4twvmdv" path="res://main.gd" id="6_u2s3n"]
+
+[node name="Main" type="Node2D" unique_id=1922529304]
+script = ExtResource("6_u2s3n")
+
+[node name="Battle" parent="." unique_id=246823694 instance=ExtResource("4_lquwl")]
+background_texture = ExtResource("3_272bh")
+auto_start_sample_battle = false
+
+[node name="MainMenuLayer" type="Control" parent="." unique_id=1501738714]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="StartPanel" type="PanelContainer" parent="MainMenuLayer" unique_id=983815178]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 560.0
+offset_top = 300.0
+offset_right = 1360.0
+offset_bottom = 520.0
+
+[node name="Margin" type="MarginContainer" parent="MainMenuLayer/StartPanel" unique_id=300134409]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="MainMenuLayer/StartPanel/Margin" unique_id=1081186781]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="MainMenuLayer/StartPanel/Margin/VBox" unique_id=582891737]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "WEBBOX has won and its all your fault"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="MainMenuLayer/StartPanel/Margin/VBox" unique_id=296043885]
+layout_mode = 2
+text = "Enter a new starting URL"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="UrlRow" type="HBoxContainer" parent="MainMenuLayer/StartPanel/Margin/VBox" unique_id=1881941643]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="UrlInput" type="LineEdit" parent="MainMenuLayer/StartPanel/Margin/VBox/UrlRow" unique_id=280820023]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "https://example.com"
+placeholder_text = "https://example.com"
+
+[node name="StartButton" type="Button" parent="MainMenuLayer/StartPanel/Margin/VBox" unique_id=727733846]
+layout_mode = 2
+text = "TRY AGAIN"
+
+[node name="NextChoicesPanel" type="PanelContainer" parent="MainMenuLayer" unique_id=573435859]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+offset_left = 500.0
+offset_top = 260.0
+offset_right = 1420.0
+offset_bottom = 620.0
+
+[node name="Margin" type="MarginContainer" parent="MainMenuLayer/NextChoicesPanel" unique_id=1046338445]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="MainMenuLayer/NextChoicesPanel/Margin" unique_id=1045583259]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="MainMenuLayer/NextChoicesPanel/Margin/VBox" unique_id=659641306]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "CHOOSE NEXT SITE"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="MainMenuLayer/NextChoicesPanel/Margin/VBox" unique_id=121368460]
+layout_mode = 2
+text = "Enemy defeated. Pick one of these links to continue."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Choice1Button" type="Button" parent="MainMenuLayer/NextChoicesPanel/Margin/VBox" unique_id=445613957]
+layout_mode = 2
+disabled = true
+text = "Choice 1 unavailable"
+alignment = 0
+
+[node name="Choice2Button" type="Button" parent="MainMenuLayer/NextChoicesPanel/Margin/VBox" unique_id=1813937367]
+layout_mode = 2
+disabled = true
+text = "Choice 2 unavailable"
+alignment = 0
+
+[node name="Choice3Button" type="Button" parent="MainMenuLayer/NextChoicesPanel/Margin/VBox" unique_id=1292867262]
+layout_mode = 2
+disabled = true
+text = "Choice 3 unavailable"
+alignment = 0
+
+[node name="SkipButton" type="Button" parent="MainMenuLayer/NextChoicesPanel/Margin/VBox" unique_id=394143415]
+visible = false
+layout_mode = 2
+text = "SKIP SHOP / CONTINUE"
+
+[node name="FlowStatus" type="Label" parent="MainMenuLayer" unique_id=245704864]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 32.0
+offset_top = 1026.0
+offset_right = 1888.0
+offset_bottom = 1074.0
+theme_override_font_sizes/font_size = 20
+text = "Status: Ready."
+horizontal_alignment = 1
+
+[node name="ProgressLoadingOverlay" type="Control" parent="MainMenuLayer" unique_id=1430171334]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Shade" type="ColorRect" parent="MainMenuLayer/ProgressLoadingOverlay" unique_id=124115151]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.62)
+
+[node name="Center" type="CenterContainer" parent="MainMenuLayer/ProgressLoadingOverlay" unique_id=623858460]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="MainMenuLayer/ProgressLoadingOverlay/Center" unique_id=2047375882]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="MainMenuLayer/ProgressLoadingOverlay/Center/Panel" unique_id=1531966084]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 18
+
+[node name="LoadingLabel" type="Label" parent="MainMenuLayer/ProgressLoadingOverlay/Center/Panel/Margin" unique_id=374661089]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Loading next site..."
+horizontal_alignment = 1
+
+[node name="TestUI" type="Control" parent="." unique_id=34499364]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.0039063, 0.98972714)
+
+[node name="Scrape" parent="TestUI" unique_id=795355399 instance=ExtResource("1_hau6v")]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+offset_right = 1912.5292
+offset_bottom = 1091.2098
+
+[node name="EnemyCard" parent="TestUI" unique_id=1143427808 instance=ExtResource("2_vyx1h")]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.014
+anchor_bottom = 0.952
+offset_left = 7.968872
+offset_top = 8.083038
+offset_right = 1916.5095
+offset_bottom = 1074.0
+grow_horizontal = 0
+
+[node name="FrameworkDemo" parent="TestUI" unique_id=620550411 instance=ExtResource("3_1bvp3")]
+visible = false
+layout_mode = 1
+offset_left = 286.87936
+offset_top = 363.7366
+offset_right = 286.87936
+offset_bottom = 363.7366
+
+[node name="BattleDebugMenu" parent="TestUI" unique_id=572931644 instance=ExtResource("5_7mr46")]
+visible = false
+layout_mode = 1
+offset_left = 804.856
+offset_top = 363.7366
+offset_right = 804.856
+offset_bottom = 363.7366
+battle_path = NodePath("../../Battle")

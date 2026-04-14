@@ -1,0 +1,119 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://test/battleDebugMenu.gd" id="1_8x1h3"]
+
+[node name="BattleDebugMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_8x1h3")
+
+[node name="DebugPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 1100.0
+offset_bottom = 420.0
+mouse_filter = 0
+
+[node name="Margin" type="MarginContainer" parent="DebugPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="DebugPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="DebugPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "BATTLE DEBUG MENU"
+
+[node name="HelpLabel" type="Label" parent="DebugPanel/Margin/VBox"]
+layout_mode = 2
+text = "Overlay controls for the active Battle node in main.tscn."
+autowrap_mode = 3
+
+[node name="UrlRow" type="HBoxContainer" parent="DebugPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="UrlInput" type="LineEdit" parent="DebugPanel/Margin/VBox/UrlRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "https://example.com"
+placeholder_text = "https://example.com"
+
+[node name="StartUrlButton" type="Button" parent="DebugPanel/Margin/VBox/UrlRow"]
+layout_mode = 2
+text = " START BATTLE FROM URL "
+
+[node name="DifficultyRow" type="HBoxContainer" parent="DebugPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DifficultyLabel" type="Label" parent="DebugPanel/Margin/VBox/DifficultyRow"]
+layout_mode = 2
+text = "Difficulty"
+
+[node name="DifficultyInput" type="SpinBox" parent="DebugPanel/Margin/VBox/DifficultyRow"]
+layout_mode = 2
+min_value = 1.0
+max_value = 20.0
+value = 1.0
+rounded = true
+
+[node name="ButtonRow" type="HBoxContainer" parent="DebugPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SampleButton" type="Button" parent="DebugPanel/Margin/VBox/ButtonRow"]
+layout_mode = 2
+text = " LOAD SAMPLE BATTLE "
+
+[node name="AddPlayerButton" type="Button" parent="DebugPanel/Margin/VBox/ButtonRow"]
+layout_mode = 2
+text = " + RANDOM FRAGMENT TO PLAYER "
+
+[node name="AddEnemyButton" type="Button" parent="DebugPanel/Margin/VBox/ButtonRow"]
+layout_mode = 2
+text = " + RANDOM FRAGMENT TO ENEMY "
+
+[node name="NextChoicesButton" type="Button" parent="DebugPanel/Margin/VBox"]
+layout_mode = 2
+text = " ROLL 3 NEXT ENCOUNTERS "
+
+[node name="ChoiceButtons" type="VBoxContainer" parent="DebugPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Choice1Button" type="Button" parent="DebugPanel/Margin/VBox/ChoiceButtons"]
+layout_mode = 2
+disabled = true
+text = " Choice 1 unavailable "
+alignment = 0
+
+[node name="Choice2Button" type="Button" parent="DebugPanel/Margin/VBox/ChoiceButtons"]
+layout_mode = 2
+disabled = true
+text = " Choice 2 unavailable "
+alignment = 0
+
+[node name="Choice3Button" type="Button" parent="DebugPanel/Margin/VBox/ChoiceButtons"]
+layout_mode = 2
+disabled = true
+text = " Choice 3 unavailable "
+alignment = 0
+
+[node name="StatusLabel" type="Label" parent="DebugPanel/Margin/VBox"]
+layout_mode = 2
+text = "Status: Ready."
+autowrap_mode = 3

@@ -1,0 +1,12 @@
+AudioStreamPlayer2D
+Label
+Panel
+HBoxContainer
+TextureRect
+VBoxContainer
+ScrollContainer
+Button
+LineEdit
+RichTextLabel
+Control
+PanelContainer

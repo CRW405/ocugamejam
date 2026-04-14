@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://test/framework_web_card_factory.gd" id="1_q7ud5"]
+[ext_resource type="PackedScene" path="res://card-framework/card.tscn" id="2_x65qk"]
+
+[node name="FrameworkWebCardFactory" type="Node"]
+script = ExtResource("1_q7ud5")
+default_card_scene = ExtResource("2_x65qk")

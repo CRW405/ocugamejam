@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://ckx3k8nnxopdh"]
+
+[ext_resource type="Script" uid="uid://d181821wx2tko" path="res://transitions/MainMenu.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bnaqkbadmnwno" path="res://assets/Boss-Full.png" id="2_2oesj"]
+[ext_resource type="Texture2D" uid="uid://dul6wg47db1fe" path="res://assets/Title.png" id="3_65a14"]
+
+[node name="MainMenu" type="Control" unique_id=2058837533]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1161801472]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -66.0
+offset_bottom = 1014.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_2oesj")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=868212475]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_right = -51.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1086072458]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 30
+
+[node name="Title" type="TextureRect" parent="CenterContainer/VBoxContainer" unique_id=801616862]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+texture = ExtResource("3_65a14")
+
+[node name="Subtitle" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1179475552]
+custom_minimum_size = Vector2(400, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Battle against WEBBOX, a rogue AI set to destroy humanity. Use fragments of the internet as weapons and shut down the machine before its too late."
+horizontal_alignment = 1
+
+[node name="Subtitle2" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1709910340]
+custom_minimum_size = Vector2(400, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Enter your starting URL"
+horizontal_alignment = 1
+
+[node name="UrlInput" type="LineEdit" parent="CenterContainer/VBoxContainer" unique_id=2114809253]
+custom_minimum_size = Vector2(420, 48)
+layout_mode = 2
+text = "https://example.com"
+placeholder_text = "Enter a start URL (or leave blank for random)"
+
+[node name="NewGameButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=2083763370]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "NEW GAME"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1170628715]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "QUIT"

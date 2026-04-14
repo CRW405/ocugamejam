@@ -1,0 +1,256 @@
+[gd_scene format=3 uid="uid://dn41nkardrqea"]
+
+[ext_resource type="Script" uid="uid://bejeq1y6aexd1" path="res://test/enemyCardTest.gd" id="1_y4g3h"]
+
+[node name="EnemyCardPanel" type="Control" unique_id=1347448760]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_y4g3h")
+
+[node name="MainVBox" type="VBoxContainer" parent="." unique_id=494305440]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="HeaderLabel" type="Label" parent="MainVBox" unique_id=2003649864]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "CARD + ENEMY TEST PANEL"
+horizontal_alignment = 1
+
+[node name="FormHBox" type="HBoxContainer" parent="MainVBox" unique_id=1427231037]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 40
+
+[node name="CardBox" type="VBoxContainer" parent="MainVBox/FormHBox" unique_id=1322912354]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CardHeader" type="Label" parent="MainVBox/FormHBox/CardBox" unique_id=1000710593]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Card Creator"
+
+[node name="CardTitleLabel" type="Label" parent="MainVBox/FormHBox/CardBox" unique_id=495190785]
+layout_mode = 2
+text = "Title"
+
+[node name="CardTitleInput" type="LineEdit" parent="MainVBox/FormHBox/CardBox" unique_id=826380127]
+layout_mode = 2
+placeholder_text = "Example Card"
+
+[node name="CardSourceLabel" type="Label" parent="MainVBox/FormHBox/CardBox" unique_id=1115825719]
+layout_mode = 2
+text = "Source URL"
+
+[node name="CardSourceInput" type="LineEdit" parent="MainVBox/FormHBox/CardBox" unique_id=1043193814]
+layout_mode = 2
+placeholder_text = "https://example.com"
+
+[node name="CardSizeLabel" type="Label" parent="MainVBox/FormHBox/CardBox" unique_id=2132984047]
+layout_mode = 2
+text = "Size"
+
+[node name="CardSizeInput" type="SpinBox" parent="MainVBox/FormHBox/CardBox" unique_id=317512505]
+layout_mode = 2
+max_value = 1000000.0
+value = 120.0
+rounded = true
+
+[node name="CardParentModLabel" type="Label" parent="MainVBox/FormHBox/CardBox" unique_id=1774763830]
+layout_mode = 2
+text = "Parent Modifier"
+
+[node name="CardParentModInput" type="SpinBox" parent="MainVBox/FormHBox/CardBox" unique_id=1127225580]
+layout_mode = 2
+value = 2.0
+rounded = true
+
+[node name="CardTypeLabel" type="Label" parent="MainVBox/FormHBox/CardBox" unique_id=1385921661]
+layout_mode = 2
+text = "Type"
+
+[node name="CardTypeSelect" type="OptionButton" parent="MainVBox/FormHBox/CardBox" unique_id=1927699966]
+layout_mode = 2
+
+[node name="CardContentLabel" type="Label" parent="MainVBox/FormHBox/CardBox" unique_id=898345909]
+layout_mode = 2
+text = "Content"
+
+[node name="CardContentInput" type="TextEdit" parent="MainVBox/FormHBox/CardBox" unique_id=1721648599]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+text = "<div>Hello Web Box</div>"
+
+[node name="CreateCardButton" type="Button" parent="MainVBox/FormHBox/CardBox" unique_id=1559609730]
+layout_mode = 2
+text = " CREATE CARD "
+
+[node name="CategoryLabel" type="Label" parent="MainVBox/FormHBox/CardBox" unique_id=464474122]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "[ NO OBJECTS ]"
+horizontal_alignment = 1
+
+[node name="TitleLabel" type="Label" parent="MainVBox/FormHBox/CardBox" unique_id=1383023940]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Create a card or scrape a real URL for enemy/card data."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ContentScroll" type="ScrollContainer" parent="MainVBox/FormHBox/CardBox" unique_id=1156087247]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ContentVBox" type="VBoxContainer" parent="MainVBox/FormHBox/CardBox/ContentScroll" unique_id=499278377]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ContentLabel" type="RichTextLabel" parent="MainVBox/FormHBox/CardBox/ContentScroll/ContentVBox" unique_id=1232795412]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 2
+theme_override_font_sizes/normal_font_size = 16
+text = "Use a real URL in Enemy Creator and click SCRAPE URL."
+selection_enabled = true
+
+[node name="ImagePreviewLabel" type="Label" parent="MainVBox/FormHBox/CardBox/ContentScroll/ContentVBox" unique_id=140743246]
+visible = false
+layout_mode = 2
+text = "Image Preview"
+autowrap_mode = 3
+
+[node name="ImagePreview" type="TextureRect" parent="MainVBox/FormHBox/CardBox/ContentScroll/ContentVBox" unique_id=142689540]
+visible = false
+custom_minimum_size = Vector2(420, 220)
+layout_mode = 2
+
+[node name="EnemyBox" type="VBoxContainer" parent="MainVBox/FormHBox" unique_id=2086634849]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="EnemyHeader" type="Label" parent="MainVBox/FormHBox/EnemyBox" unique_id=310052000]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Enemy Creator"
+
+[node name="EnemyScrapeUrlLabel" type="Label" parent="MainVBox/FormHBox/EnemyBox" unique_id=1054425012]
+layout_mode = 2
+text = "Real URL (uses scraper.py)"
+
+[node name="EnemyScrapeUrlInput" type="LineEdit" parent="MainVBox/FormHBox/EnemyBox" unique_id=1366862993]
+layout_mode = 2
+text = "https://katzmo.tel"
+placeholder_text = "https://example.com"
+
+[node name="ScrapeEnemyButton" type="Button" parent="MainVBox/FormHBox/EnemyBox" unique_id=2073397744]
+layout_mode = 2
+text = " SCRAPE URL "
+
+[node name="EnemyTitleLabel" type="Label" parent="MainVBox/FormHBox/EnemyBox" unique_id=1081366164]
+layout_mode = 2
+text = "Title"
+
+[node name="EnemyTitleInput" type="LineEdit" parent="MainVBox/FormHBox/EnemyBox" unique_id=119489439]
+layout_mode = 2
+placeholder_text = "Example Site"
+
+[node name="EnemySourceLabel" type="Label" parent="MainVBox/FormHBox/EnemyBox" unique_id=1765874089]
+layout_mode = 2
+text = "Source URL"
+
+[node name="EnemySourceInput" type="LineEdit" parent="MainVBox/FormHBox/EnemyBox" unique_id=908552645]
+layout_mode = 2
+placeholder_text = "https://example.com"
+
+[node name="EnemyHtmlSizeLabel" type="Label" parent="MainVBox/FormHBox/EnemyBox" unique_id=235268618]
+layout_mode = 2
+text = "HTML Size"
+
+[node name="EnemyHtmlSizeInput" type="SpinBox" parent="MainVBox/FormHBox/EnemyBox" unique_id=1163265624]
+layout_mode = 2
+max_value = 5000000.0
+value = 18000.0
+rounded = true
+
+[node name="EnemyCssSizeLabel" type="Label" parent="MainVBox/FormHBox/EnemyBox" unique_id=586382379]
+layout_mode = 2
+text = "CSS Size"
+
+[node name="EnemyCssSizeInput" type="SpinBox" parent="MainVBox/FormHBox/EnemyBox" unique_id=1237278293]
+layout_mode = 2
+max_value = 5000000.0
+value = 2500.0
+rounded = true
+
+[node name="EnemyJsSizeLabel" type="Label" parent="MainVBox/FormHBox/EnemyBox" unique_id=1606771387]
+layout_mode = 2
+text = "JS Size"
+
+[node name="EnemyJsSizeInput" type="SpinBox" parent="MainVBox/FormHBox/EnemyBox" unique_id=531572718]
+layout_mode = 2
+max_value = 5000000.0
+value = 4200.0
+rounded = true
+
+[node name="EnemyDiffModLabel" type="Label" parent="MainVBox/FormHBox/EnemyBox" unique_id=1004414721]
+layout_mode = 2
+text = "Difficulty Modifier"
+
+[node name="EnemyDiffModInput" type="SpinBox" parent="MainVBox/FormHBox/EnemyBox" unique_id=1551734999]
+layout_mode = 2
+value = 1.0
+rounded = true
+
+[node name="EnemyLinksLabel" type="Label" parent="MainVBox/FormHBox/EnemyBox" unique_id=1164170427]
+layout_mode = 2
+text = "Links (comma separated)"
+
+[node name="EnemyLinksInput" type="LineEdit" parent="MainVBox/FormHBox/EnemyBox" unique_id=153128171]
+layout_mode = 2
+placeholder_text = "https://a.com, https://b.com"
+
+[node name="EnemyFragmentsLabel" type="Label" parent="MainVBox/FormHBox/EnemyBox" unique_id=242051807]
+layout_mode = 2
+text = "Fragments (type|content per line)"
+
+[node name="EnemyFragmentsInput" type="TextEdit" parent="MainVBox/FormHBox/EnemyBox" unique_id=1928215669]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+text = "div|<div>Container Block</div>
+p|<p>Paragraph text</p>
+list|<ul><li>Item</li></ul>"
+
+[node name="CreateEnemyButton" type="Button" parent="MainVBox/FormHBox/EnemyBox" unique_id=852332878]
+layout_mode = 2
+text = " CREATE ENEMY "
+
+[node name="NavBar" type="HBoxContainer" parent="MainVBox/FormHBox/EnemyBox" unique_id=677088597]
+layout_mode = 2
+alignment = 1
+
+[node name="PrevButton" type="Button" parent="MainVBox/FormHBox/EnemyBox/NavBar" unique_id=319004357]
+layout_mode = 2
+text = " < PREV "
+
+[node name="NextButton" type="Button" parent="MainVBox/FormHBox/EnemyBox/NavBar" unique_id=2089529117]
+layout_mode = 2
+text = " NEXT > "
+
+[node name="ImageRequest" type="HTTPRequest" parent="." unique_id=1080045336]

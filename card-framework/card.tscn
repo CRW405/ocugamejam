@@ -1,0 +1,154 @@
+[gd_scene load_steps=2 format=3 uid="uid://brjlo8xing83p"]
+
+[ext_resource type="Script" path="res://card-framework/card.gd" id="1_6ohl5"]
+
+[node name="Card" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_6ohl5")
+card_name = null
+card_size = null
+show_front = null
+moving_speed = null
+can_be_interacted_with = null
+hover_distance = null
+
+[node name="FrontFace" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 1
+
+[node name="TextureRect" type="TextureRect" parent="FrontFace"]
+layout_mode = 1
+offset_right = 150.0
+offset_bottom = 210.0
+
+[node name="InfoMargin" type="MarginContainer" parent="FrontFace"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="InfoVBox" type="VBoxContainer" parent="FrontFace/InfoMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="TitleLabel" type="Label" parent="FrontFace/InfoMargin/InfoVBox"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 13
+text = "Title"
+horizontal_alignment = 1
+autowrap_mode = 3
+clip_text = true
+max_lines_visible = 2
+text_overrun_behavior = 3
+
+[node name="StatsRow" type="HBoxContainer" parent="FrontFace/InfoMargin/InfoVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PowerLabel" type="Label" parent="FrontFace/InfoMargin/InfoVBox/StatsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "Power: 0"
+horizontal_alignment = 1
+
+[node name="HealthLabel" type="Label" parent="FrontFace/InfoMargin/InfoVBox/StatsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "Health: 0"
+horizontal_alignment = 1
+
+[node name="ContentLayer" type="Control" parent="FrontFace/InfoMargin/InfoVBox"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ContentBackground" type="ColorRect" parent="FrontFace/InfoMargin/InfoVBox/ContentLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ImagePreview" type="TextureRect" parent="FrontFace/InfoMargin/InfoVBox/ContentLayer"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ImageErrorLabel" type="Label" parent="FrontFace/InfoMargin/InfoVBox/ContentLayer"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.55, 0.55, 1)
+theme_override_font_sizes/font_size = 10
+text = "Image load error"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ContentLabel" type="Label" parent="FrontFace/InfoMargin/InfoVBox/ContentLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.3, 1, 0.3, 1)
+theme_override_font_sizes/font_size = 9
+text = "Content"
+autowrap_mode = 3
+clip_text = true
+vertical_alignment = 1
+
+[node name="BackFace" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 1
+
+[node name="TextureRect" type="TextureRect" parent="BackFace"]
+layout_mode = 1
+offset_right = 150.0
+offset_bottom = 210.0
+
+[node name="ImageRequest" type="HTTPRequest" parent="."]
