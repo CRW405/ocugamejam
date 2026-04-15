@@ -57,7 +57,6 @@ var _shake_time_remaining: float = 0.0
 var _shake_duration: float = 0.0
 var _shake_strength: float = 0.0
 var _sacrifice_flash_tween: Tween
-var _scrape_thread: Thread
 var _scrape_in_progress: bool = false
 var _scrape_requested_url: String = ""
 
@@ -148,11 +147,10 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
-	_wait_for_scrape_thread()
+	pass
 
 
 func _process(delta: float) -> void:
-	_poll_async_scrape_start()
 	_update_screen_shake(delta)
 	_refresh_run_timer()
 	if run_progress_label == null or not _run_progress_initialized:
@@ -332,8 +330,9 @@ func start_battle_from_url(url: String) -> bool:
 		_log("[color=red]Enter a URL before starting a battle.[/color]")
 		return false
 
-	var scraped_data = _scrape_url_data(target_url)
+	var scraped_data: Dictionary = await WebScraper.scrape_url(target_url)
 	if scraped_data.is_empty():
+		_log("[color=red]Scraper returned no data for %s[/color]" % target_url)
 		return false
 	var scraped_source = str(scraped_data.get("url", target_url)).strip_edges()
 	if scraped_source == "":
@@ -345,7 +344,12 @@ func start_battle_from_url_async(url: String) -> bool:
 	var target_url = url.strip_edges()
 	if target_url == "":
 		return false
-	return _begin_async_scrape_start(target_url)
+	if _scrape_in_progress:
+		return false
+	_scrape_in_progress = true
+	_scrape_requested_url = target_url
+	_do_async_scrape(target_url)
+	return true
 
 
 func start_battle_from_payload(payload: Dictionary, source_url: String = "") -> bool:
@@ -502,135 +506,35 @@ func add_random_fragment_card_to_hand(owner: String) -> bool:
 	return true
 
 
-func _scrape_url_data(url: String) -> Dictionary:
-	var result = _scrape_url_data_result(url)
-	if not bool(result.get("success", false)):
-		var error_text = str(result.get("error", "Scraper failed for %s" % url))
-		_log("[color=red]%s[/color]" % error_text)
-		return {}
+func _do_async_scrape(url: String) -> void:
+	var payload: Dictionary = await WebScraper.scrape_url(url)
+	_scrape_in_progress = false
+	var requested_url := _scrape_requested_url
+	_scrape_requested_url = ""
 
-	var data = result.get("payload", {})
-	if typeof(data) != TYPE_DICTIONARY:
-		_log("[color=red]Scraper returned invalid payload for %s[/color]" % url)
-		return {}
-	var typed_data: Dictionary = data
-	_log_scrape_result_messages(url, typed_data, int(result.get("exit_code", 0)))
-	return typed_data
+	if payload.is_empty():
+		var msg := "Could not scrape site %s" % requested_url
+		_log("[color=red]%s[/color]" % msg)
+		emit_signal("battle_start_finished", false, requested_url, msg)
+		return
 
-
-func _scrape_url_data_result(url: String) -> Dictionary:
-	var output: Array = []
-	var script_path = ProjectSettings.globalize_path("res://scraper/scraper.py")
-	var exit_code = OS.execute("python", [script_path, url], output, true, false)
-
-	var raw_output = ""
-	for line in output:
-		raw_output += str(line)
-	raw_output = raw_output.strip_edges()
-
-	if raw_output == "":
-		return {
-			"success": false,
-			"error": "Scraper returned no output for %s" % url
-		}
-
-	var parsed = JSON.parse_string(raw_output)
-	if parsed == null or not (parsed is Dictionary):
-		return {
-			"success": false,
-			"error": "Scraper returned invalid JSON for %s" % url
-		}
-
-	var data: Dictionary = parsed
-	if data.has("error"):
-		return {
-			"success": false,
-			"error": "Scraper error: %s" % str(data.get("error"))
-		}
-
-	var scraped_source = str(data.get("url", url)).strip_edges()
-	if scraped_source == "":
-		scraped_source = url
-
-	return {
-		"success": true,
-		"payload": data,
-		"source_url": scraped_source,
-		"exit_code": exit_code
-	}
-
-
-func _log_scrape_result_messages(requested_url: String, payload: Dictionary, exit_code: int) -> void:
 	if bool(payload.get("fallback_used", false)):
 		_log("[color=yellow]Primary scrape failed for %s. Using fallback source %s.[/color]" % [
 			requested_url,
 			str(payload.get("url", "unknown"))
 		])
-	if exit_code != 0:
-		_log("[color=yellow]Scraper exited with code %d. Using returned payload.[/color]" % exit_code)
 
-
-func _begin_async_scrape_start(target_url: String) -> bool:
-	if _scrape_in_progress:
-		return false
-	_wait_for_scrape_thread()
-	_scrape_requested_url = target_url
-	_scrape_in_progress = true
-	_scrape_thread = Thread.new()
-	var start_error = _scrape_thread.start(_scrape_url_data_result.bind(target_url))
-	if start_error != OK:
-		_scrape_in_progress = false
-		_scrape_thread = null
-		return false
-	return true
-
-
-func _poll_async_scrape_start() -> void:
-	if not _scrape_in_progress or _scrape_thread == null:
-		return
-	if _scrape_thread.is_alive():
-		return
-
-	var result_variant = _scrape_thread.wait_to_finish()
-	_scrape_thread = null
-	_scrape_in_progress = false
-	var requested_url = _scrape_requested_url
-	_scrape_requested_url = ""
-
-	if typeof(result_variant) != TYPE_DICTIONARY:
-		emit_signal("battle_start_finished", false, requested_url, "Scraper finished with invalid result data.")
-		return
-	var result: Dictionary = result_variant
-	if not bool(result.get("success", false)):
-		var failure_message = str(result.get("error", "Could not scrape site %s" % requested_url))
-		_log("[color=red]%s[/color]" % failure_message)
-		emit_signal("battle_start_finished", false, requested_url, failure_message)
-		return
-
-	var payload_variant = result.get("payload", {})
-	if typeof(payload_variant) != TYPE_DICTIONARY:
-		emit_signal("battle_start_finished", false, requested_url, "Scraper returned invalid payload.")
-		return
-	var payload: Dictionary = payload_variant
-	var source_url = str(result.get("source_url", requested_url)).strip_edges()
+	var source_url := str(payload.get("url", requested_url)).strip_edges()
 	if source_url == "":
 		source_url = requested_url
 
-	_log_scrape_result_messages(requested_url, payload, int(result.get("exit_code", 0)))
-	var started = start_battle_from_payload(payload, source_url)
+	var started := start_battle_from_payload(payload, source_url)
 	if not started:
 		emit_signal("battle_start_finished", false, source_url, "Could not build battle from scraped data.")
 		return
 	emit_signal("battle_start_finished", true, source_url, "")
 
 
-func _wait_for_scrape_thread() -> void:
-	if _scrape_thread == null:
-		return
-	if _scrape_thread.is_started():
-		_scrape_thread.wait_to_finish()
-	_scrape_thread = null
-	_scrape_in_progress = false
 
 
 func _extract_fragment_card_pool(encounter_payload: Dictionary, source: String) -> Array:

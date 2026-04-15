@@ -21,32 +21,14 @@ func _on_scrape_pressed():
 	if url == "":
 		return
 	category_label.text = "SCANNING..."
-	scrape.call_deferred(url)
+	_scrape_async(url)
 
-func scrape(url: String):
-	var output: Array = []
-	var script_path = ProjectSettings.globalize_path("res://scraper/scraper.py")
-	OS.execute("python", [script_path, url], output, true, false)
-
-	var raw_output = ""
-	for line in output:
-		raw_output += str(line)
-	raw_output = raw_output.strip_edges()
-
-	if raw_output == "":
-		content_label.text = "Python script didn't return any data."
+func _scrape_async(url: String) -> void:
+	var data: Dictionary = await WebScraper.scrape_url(url)
+	if data.is_empty():
+		content_label.text = "Error: Scraper returned no data."
+		category_label.text = "ERROR"
 		return
-
-	var parsed = JSON.parse_string(raw_output)
-	if parsed == null or not (parsed is Dictionary):
-		content_label.text = "Error: Invalid scraper output."
-		return
-
-	var data: Dictionary = parsed
-	if data.has("error"):
-		content_label.text = "Error: " + str(data.get("error", "Unknown"))
-		return
-
 	update_menu(data)
 
 func update_menu(data: Dictionary):
