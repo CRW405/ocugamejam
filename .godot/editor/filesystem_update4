@@ -1,1 +1,7 @@
-res://main.tscn
+res://battle/Battle.gd
+res://scraper/WebScraper.gd
+res://main.gd
+res://test/battleDebugMenu.gd
+res://test/enemyCardTest.gd
+res://test/frameworkDemo.gd
+res://transitions/LoadingScreen.gd
