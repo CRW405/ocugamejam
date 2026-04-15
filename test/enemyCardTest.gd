@@ -102,8 +102,6 @@ func _scrape_enemy_from_url(url: String) -> void:
 	var enemy = EnemyFactory.new_enemy(scraped_data, int(enemy_diff_mod_input.value))
 	_append_enemy_and_cards(enemy)
 
-	if exit_code != 0:
-		content_label.append_text("\n\nWarning: scraper exited with code %d." % exit_code)
 
 func _populate_enemy_fields_from_scrape(scraped_data: Dictionary, source_url: String):
 	var html_data: Dictionary = scraped_data.get("html", {})
