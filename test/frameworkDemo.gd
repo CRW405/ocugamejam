@@ -84,34 +84,16 @@ func _on_scrape_pressed() -> void:
 
 
 func _scrape_url(url: String) -> void:
-	var output: Array = []
-	var script_path = ProjectSettings.globalize_path("res://scraper/scraper.py")
-	var exit_code = OS.execute("python", [script_path, url], output, true, false)
+	var data: Dictionary = await WebScraper.scrape_url(url)
 
-	var raw_output = ""
-	for line in output:
-		raw_output += str(line)
-	raw_output = raw_output.strip_edges()
-
-	if raw_output == "":
+	if data.is_empty():
 		_set_status("Scraper returned no data.")
-		return
-
-	var parsed = JSON.parse_string(raw_output)
-	if parsed == null or not (parsed is Dictionary):
-		_set_status("Scraper output is not valid JSON.")
-		return
-
-	var data: Dictionary = parsed
-	if data.has("error"):
-		_set_status("Scraper error: %s" % str(data.get("error")))
 		return
 
 	current_scrape_data = data
 	current_url = url
 	_build_current_encounter()
-	if exit_code != 0:
-		_set_status("Encounter built (scraper exit code %d)." % exit_code)
+	_set_status("Encounter built from %s." % url)
 
 
 func _on_build_pressed() -> void:

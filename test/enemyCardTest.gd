@@ -89,28 +89,11 @@ func _on_scrape_enemy_pressed():
 	content_label.text = "Fetching website data..."
 	_scrape_enemy_from_url.call_deferred(url)
 
-func _scrape_enemy_from_url(url: String):
-	var output: Array = []
-	var script_path = ProjectSettings.globalize_path("res://scraper/scraper.py")
-	var exit_code = OS.execute("python", [script_path, url], output, true, false)
+func _scrape_enemy_from_url(url: String) -> void:
+	var scraped_data: Dictionary = await WebScraper.scrape_url(url)
 
-	var raw_output = ""
-	for line in output:
-		raw_output += str(line)
-	raw_output = raw_output.strip_edges()
-
-	if raw_output == "":
+	if scraped_data.is_empty():
 		content_label.text = "Scraper returned no data."
-		return
-
-	var parsed = JSON.parse_string(raw_output)
-	if parsed == null or not (parsed is Dictionary):
-		content_label.text = "Invalid scraper output."
-		return
-
-	var scraped_data: Dictionary = parsed
-	if scraped_data.has("error"):
-		content_label.text = "Scraper error: %s" % str(scraped_data["error"])
 		return
 
 	scraped_data["url"] = url
