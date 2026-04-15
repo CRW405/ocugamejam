@@ -449,7 +449,7 @@ func start_battle_from_choice(choice: Dictionary) -> bool:
 		return false
 	var target_diff = int(choice.get("difficulty", battle_diff))
 	set_battle_difficulty(target_diff)
-	return start_battle_from_url(target_url)
+	return await start_battle_from_url(target_url)
 
 
 func start_battle_from_choice_async(choice: Dictionary) -> bool:

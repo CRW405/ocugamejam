@@ -75,7 +75,7 @@ func _on_start_pressed() -> void:
 	if battle.has_method("start_battle_from_url_async"):
 		started = bool(battle.call("start_battle_from_url_async", url))
 	else:
-		started = battle.start_battle_from_url(url)
+		started = await battle.start_battle_from_url(url)
 		_set_progress_loading_visible(false)
 	if not started:
 		_set_progress_loading_visible(false)
@@ -174,7 +174,7 @@ func _on_choice_pressed(choice_index: int) -> void:
 		started = bool(battle.call("start_battle_from_choice_async", choice))
 	else:
 		await get_tree().process_frame
-		started = battle.start_battle_from_choice(choice)
+		started = await battle.start_battle_from_choice(choice)
 		_set_progress_loading_visible(false)
 	if not started:
 		_set_progress_loading_visible(false)

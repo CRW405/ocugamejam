@@ -55,7 +55,7 @@ func _start_battle_from_url(url: String) -> void:
 	if not target_battle.has_method("start_battle_from_url"):
 		_set_status("Battle scene is missing start_battle_from_url().")
 		return
-	var started = target_battle.start_battle_from_url(url)
+	var started = await target_battle.start_battle_from_url(url)
 	if started:
 		next_choices.clear()
 		_refresh_choice_buttons()
@@ -158,10 +158,10 @@ func _start_battle_from_choice(choice: Dictionary) -> void:
 
 	var started = false
 	if target_battle.has_method("start_battle_from_choice"):
-		started = target_battle.start_battle_from_choice(choice)
+		started = await target_battle.start_battle_from_choice(choice)
 	elif target_battle.has_method("start_battle_from_url"):
 		_apply_selected_difficulty(target_battle)
-		started = target_battle.start_battle_from_url(str(choice.get("url", "")))
+		started = await target_battle.start_battle_from_url(str(choice.get("url", "")))
 
 	if started:
 		next_choices.clear()

@@ -39,7 +39,7 @@ func scrape_url(url: String) -> Dictionary:
 		push_error("WebScraper: no URL provided")
 		return {}
 
-	var resp = await _http.async_request(target)
+	var resp: HTTPResult = await _http.async_request(target)
 	var fallback_used := false
 	var scraped_url := target
 
